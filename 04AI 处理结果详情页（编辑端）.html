@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>观察者网AI选题后台 - AI处理结果详情</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        success: '#00B42A',
+                        warning: '#FF7D00',
+                        danger: '#F53F3F',
+                        gray: {
+                            100: '#F5F7FA',
+                            200: '#E5E6EB',
+                            300: '#C9CDD4',
+                            400: '#86909C',
+                            500: '#4E5969',
+                            600: '#272E3B',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow {
+                box-shadow: 0 2px 14px 0 rgba(0, 0, 0, 0.06);
+            }
+            .progress-bar {
+                @apply h-2 rounded-full bg-gray-200 overflow-hidden;
+            }
+            .progress-fill {
+                @apply h-full rounded-full;
+            }
+            .collapse-content {
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+            .collapse-content.open {
+                max-height: 500px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans text-gray-600 min-h-screen">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white card-shadow fixed top-0 left-0 right-0 z-10 h-16 flex items-center justify-between px-6">
+        <div class="flex items-center gap-3">
+            <i class="fa-solid fa-newspaper text-primary text-2xl"></i>
+            <h1 class="text-xl font-bold text-gray-600">观察者网AI新闻选题后台</h1>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-bell text-gray-400 cursor-pointer hover:text-primary"></i>
+                <span class="absolute top-2 right-12 w-2 h-2 bg-danger rounded-full"></span>
+            </div>
+            <div class="flex items-center gap-2">
+                <img src="https://picsum.photos/32/32" alt="用户头像" class="w-8 h-8 rounded-full">
+                <span class="text-gray-500">内容编辑-张三</span>
+                <i class="fa-solid fa-chevron-down text-gray-300 text-xs"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- 侧边栏 -->
+    <aside class="bg-white card-shadow fixed top-16 left-0 bottom-0 w-64 p-4 flex flex-col gap-4">
+        <nav class="flex flex-col gap-1 mt-4">
+            <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-500">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>数据概览</span>
+            </a>
+            <a href="task-schedule.html" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-500">
+                <i class="fa-solid fa-clock"></i>
+                <span>调度管理</span>
+            </a>
+            <a href="crawl-result.html" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-500">
+                <i class="fa-solid fa-spider"></i>
+                <span>选题抓取</span>
+            </a>
+            <a href="topic-list.html" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-primary/80">
+                <i class="fa-solid fa-list-ul"></i>
+                <span>选题筛选</span>
+            </a>
+            <a href="publish-prepare.html" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 text-gray-500">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>发布准备</span>
+            </a>
+        </nav>
+        <div class="mt-auto text-xs text-gray-400 px-4">
+            <p>系统版本：v1.0.0</p>
+            <p>最后更新：2025-11-28</p>
+        </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="ml-64 pt-20 px-6 pb-10">
+        <div class="mb-6 flex justify-between items-center">
+            <div>
+                <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold text-gray-600">AI处理结果详情</h2>
+                <p class="text-gray-400 mt-1">选题ID：TOPIC-20251128-001 | 来源：新华社</p>
+            </div>
+            <a href="topic-list.html" class="flex items-center gap-2 px-4 py-2 bg-gray-100 text-gray-600 rounded-lg hover:bg-gray-200 transition">
+                <i class="fa-solid fa-arrow-left text-sm"></i>
+                <span>返回列表</span>
+            </a>
+        </div>
+
+        <!-- 选题基础信息区 -->
+        <div class="bg-white rounded-lg card-shadow p-6 mb-6">
+            <h3 class="font-bold text-gray-600 mb-4 border-b border-gray-200 pb-3">一、选题基础信息</h3>
+            <div class="space-y-4">
+                <div>
+                    <label class="text-gray-400 text-sm block mb-1">选题标题</label>
+                    <p class="text-lg font-medium text-gray-600">美国发布新半导体禁令 涉及多款高端芯片设备出口限制</p>
+                </div>
+                <div>
+                    <label class="text-gray-400 text-sm block mb-1">发布时间</label>
+                    <p class="text-gray-600">2025-11-28 02:15:00</p>
+                </div>
+                <div>
+                    <label class="text-gray-400 text-sm block mb-1">原新闻链接</label>
+                    <a href="#" class="text-primary hover:underline">https://www.xinhuanet.com/tech/2025-11/28/c_1132689745.htm</a>
+                </div>
+                <div>
+                    <label class="text-gray-400 text-sm block mb-1">核心摘要</label>
+                    <div class="relative">
+                        <p class="text-gray-600 collapse-content open" id="summaryContent">
+                            2025年11月28日，美国商务部发布最新半导体出口禁令，针对中国市场新增多款7nm及以下制程的芯片设备出口限制，涉及光刻机、蚀刻机等核心设备。此次禁令在原有基础上进一步扩大了限制范围，新增3家日本设备厂商和2家荷兰设备厂商的产品纳入管控。业内分析认为，该禁令将对国内半导体产业链的高端制程研发产生短期影响，但也将倒逼国内企业加速自主化替代进程。截至发稿，中芯国际、华为海思等企业暂未发布官方回应。
+                        </p>
+                        <button id="toggleSummary" class="text-primary text-sm absolute right-0 bottom-0 hover:underline">收起</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 背景信息区 -->
+        <div class="bg-white rounded-lg card-shadow p-6 mb-6">
+            <h3 class="font-bold text-gray-600 mb-4 border-b border-gray-200 pb-3">二、背景梳理</h3>
+            <p class="text-gray-400 text-sm mb-4">来源：观察者网历史库+权威信源</p>
+            <div class="space-y-3 text-gray-600">
+                <p><b>1. 历史脉络：</b>美国自2018年起逐步出台半导体领域出口限制，2020年将华为列入实体清单，2023年扩大至半导体设备厂商，2025年此次禁令为第四次升级，限制范围从芯片产品延伸至核心生产设备。</p>
+                <p><b>2. 关键节点：</b>2024年荷兰ASML宣布暂停向中国出口EUV光刻机，2025年日本加入美国的半导体管控联盟，此次禁令是美日荷三方协同管控的具体落地。</p>
+                <p><b>3. 关联事件：</b>据观察者网2025年10月报道，国内某企业已成功研发28nm国产光刻机，实现中低端制程设备自主化；工信部表示，2025年国内半导体设备自给率已提升至35%，较2023年增长12个百分点。</p>
+            </div>
+        </div>
+
+        <!-- 新闻点区 -->
+        <div class="bg-white rounded-lg card-shadow p-6 mb-6">
+            <h3 class="font-bold text-gray-600 mb-4 border-b border-gray-200 pb-3">三、核心新闻点</h3>
+            <div class="overflow-x-auto mb-4">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="bg-gray-100">
+                            <th class="text-left py-2 px-3 text-gray-400 w-1/6">维度</th>
+                            <th class="text-left py-2 px-3 text-gray-400">内容</th>
+                            <th class="text-left py-2 px-3 text-gray-400 w-1/6">备注</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr>
+                            <td class="py-2 px-3 text-gray-500">时间</td>
+                            <td class="py-2 px-3 text-gray-600">2025年11月28日美国商务部正式发布禁令</td>
+                            <td class="py-2 px-3 text-gray-400">--</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2 px-3 text-gray-500">事件</td>
+                            <td class="py-2 px-3 text-gray-600">新增7nm及以下制程芯片设备出口限制，纳入美日荷12家厂商产品</td>
+                            <td class="py-2 px-3 text-gray-400">核心管控</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2 px-3 text-gray-500">影响</td>
+                            <td class="py-2 px-3 text-gray-600">国内高端芯片制程研发短期受阻，自主化替代进程加速</td>
+                            <td class="py-2 px-3 text-warning">需重点关注</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2 px-3 text-gray-500">争议点</td>
+                            <td class="py-2 px-3 text-gray-600">美方称禁令为"国家安全考量"，业内认为是技术封锁</td>
+                            <td class="py-2 px-3 text-danger">争议核心</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-6">
+                <h4 class="font-medium text-gray-600 mb-3">AI推荐特色角度</h4>
+                <div class="space-y-2 text-gray-600">
+                    <p><span class="text-primary font-medium">● 角度1：</span>数据对比——2018-2025年美国半导体禁令升级历程及国内自给率变化</p>
+                    <p><span class="text-primary font-medium">● 角度2：</span>专家预判——国内半导体设备企业能否在3年内实现14nm制程设备自主化</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 合规校验区 -->
+        <div class="bg-white rounded-lg card-shadow p-6 mb-6">
+            <h3 class="font-bold text-gray-600 mb-4 border-b border-gray-200 pb-3">四、合规性校验</h3>
+            <div class="space-y-6">
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="text-gray-400 text-sm">合规评分</label>
+                        <span class="text-success font-medium">92分</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill bg-success" style="width: 92%"></div>
+                    </div>
+                    <p class="text-gray-400 text-xs mt-1">无敏感内容，合规通过</p>
+                </div>
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="text-gray-400 text-sm">事实核查评分</label>
+                        <span class="text-success font-medium">88分</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill bg-success" style="width: 88%"></div>
+                    </div>
+                    <p class="text-gray-400 text-xs mt-1">核心事实与新华社、路透社报道一致，部分专家观点待核实</p>
+                </div>
+                <div>
+                    <label class="text-gray-400 text-sm block mb-2">事实核查报告</label>
+                    <div class="relative">
+                        <p class="text-gray-600 text-sm collapse-content open" id="reportContent">
+                            1. 禁令发布时间：经核查，美国商务部官网于2025-11-28 02:00（北京时间）发布禁令公告，与选题内容一致；<br>
+                            2. 限制范围：公告中明确提及7nm及以下制程芯片设备，涉及12家美日荷厂商，与选题内容一致；<br>
+                            3. 业内分析：选题中"自主化替代进程加速"的观点，引用自中国半导体行业协会2025年10月报告，来源权威；<br>
+                            4. 待核实点：选题中"中芯国际暂未回应"的表述，需致电中芯国际证券部进一步确认。
+                        </p>
+                        <button id="toggleReport" class="text-primary text-sm absolute right-0 bottom-0 hover:underline">收起</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 操作区 -->
+        <div class="bg-white rounded-lg card-shadow p-6">
+            <div class="flex gap-4">
+                <button class="flex items-center gap-2 px-4 py-2 bg-gray-100 text-gray-600 rounded-lg hover:bg-gray-200 transition">
+                    <i class="fa-solid fa-file-alt"></i>
+                    <span>查看原始数据</span>
+                </button>
+                <button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition">
+                    <i class="fa-solid fa-refresh"></i>
+                    <span>重新AI处理</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // 核心摘要折叠/展开逻辑
+        const toggleSummary = document.getElementById('toggleSummary');
+        const summaryContent = document.getElementById('summaryContent');
+        toggleSummary.addEventListener('click', () => {
+            summaryContent.classList.toggle('open');
+            toggleSummary.textContent = summaryContent.classList.contains('open') ? '收起' : '展开';
+        });
+
+        // 核查报告折叠/展开逻辑
+        const toggleReport = document.getElementById('toggleReport');
+        const reportContent = document.getElementById('reportContent');
+        toggleReport.addEventListener('click', () => {
+            reportContent.classList.toggle('open');
+            toggleReport.textContent = reportContent.classList.contains('open') ? '收起' : '展开';
+        });
+    </script>
+</body>
+</html>
